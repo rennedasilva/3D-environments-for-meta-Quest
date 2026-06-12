@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Avenida Paulista VR — Meta Quest 2</title>
+  <meta name="description" content="Ambiente 3D imersivo da Avenida Paulista (São Paulo) para Meta Quest 2 — WebXR / A-Frame">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-extras@7/dist/aframe-extras.min.js"></script>
+  <script src="js/paulista.js"></script>
+  <style>
+    #info {
+      position: absolute; bottom: 16px; left: 16px; z-index: 10;
+      font-family: sans-serif; font-size: 13px; color: #fff;
+      background: rgba(0,0,0,.55); padding: 10px 14px; border-radius: 8px;
+      max-width: 340px; line-height: 1.5;
+    }
+    #info b { color: #ffd24d; }
+  </style>
+</head>
+<body>
+  <div id="info">
+    <b>Avenida Paulista VR</b><br>
+    Quest 2: analógico esquerdo anda, direito gira (snap turn).<br>
+    Desktop: WASD + mouse. Clique em "VR" para entrar no headset.
+  </div>
+
+  <a-scene
+      background="color: #aee0f5"
+      fog="type: linear; color: #c9e4f0; near: 130; far: 430"
+      renderer="antialias: true; colorManagement: true; foveationLevel: 2; powerPreference: high-performance"
+      vr-mode-ui="enabled: true">
+
+    <!-- Iluminação: dia ensolarado paulistano -->
+    <a-entity light="type: hemisphere; color: #dff0ff; groundColor: #8d8a7e; intensity: 0.95"></a-entity>
+    <a-entity light="type: directional; color: #fff4e0; intensity: 0.85" position="120 220 80"></a-entity>
+
+    <!-- Cidade gerada proceduralmente (geometria mesclada p/ desempenho no Quest 2) -->
+    <a-entity paulista-world></a-entity>
+    <a-entity paulista-traffic></a-entity>
+
+    <!-- Jogador: nasce na calçada olhando para o MASP -->
+    <a-entity id="rig" movement-controls="speed: 0.32; fly: false" position="15 0 78">
+      <a-entity camera look-controls="pointerLockEnabled: false" position="0 1.6 0"></a-entity>
+      <a-entity oculus-touch-controls="hand: left"></a-entity>
+      <a-entity oculus-touch-controls="hand: right" snap-turn></a-entity>
+    </a-entity>
+  </a-scene>
+</body>
+</html>
